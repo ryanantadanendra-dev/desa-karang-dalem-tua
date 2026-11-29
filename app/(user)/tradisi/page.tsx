@@ -2,47 +2,51 @@ import Header from "@/components/Header";
 import Image from "next/image";
 import Image1 from "../../public/jalak-bali.webp";
 import ScrollToHash from "@/components/ScrollToHash";
-import type { Metadata } from "next";
 import { tradition } from "@/types/tradition";
 import { Paginated } from "@/types/pagination";
+import { getDictionary } from "@/lib/i18n-server";
+import { localized } from "@/lib/i18n";
+import { createGenerateMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Tradisi & Budaya",
-  description:
-    "Jelajahi tradisi, upacara adat, seni, dan kearifan lokal masyarakat Desa Karang Dalem Tua, Bali yang terus dilestarikan lintas generasi.",
-  keywords: [
-    "tradisi Bali",
-    "budaya Desa Karang Dalem Tua",
-    "upacara adat Bali",
-    "kearifan lokal Bali",
-    "seni dan budaya Bali",
-    "wisata budaya Bali",
-  ],
-  alternates: { canonical: "/tradisi" },
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: "Desa Karang Dalem Tua",
-    title: "Tradisi & Budaya | Desa Karang Dalem Tua",
-    description:
-      "Tradisi, upacara adat, dan kearifan lokal masyarakat Desa Karang Dalem Tua, Bali.",
-    url: "/tradisi",
-    images: [
-      {
-        url: "/penjor.webp",
-        width: 1200,
-        height: 630,
-        alt: "Tradisi Desa Karang Dalem Tua",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tradisi & Budaya | Desa Karang Dalem Tua",
-    description: "Tradisi dan kearifan lokal Desa Karang Dalem Tua, Bali.",
-    images: ["/penjor.webp"],
-  },
-};
+export const generateMetadata = createGenerateMetadata("tradition");
+
+// export const metadata: Metadata = {
+//   title: "Tradisi & Budaya",
+//   description:
+//     "Jelajahi tradisi, upacara adat, seni, dan kearifan lokal masyarakat Desa Karang Dalem Tua, Bali yang terus dilestarikan lintas generasi.",
+//   keywords: [
+//     "tradisi Bali",
+//     "budaya Desa Karang Dalem Tua",
+//     "upacara adat Bali",
+//     "kearifan lokal Bali",
+//     "seni dan budaya Bali",
+//     "wisata budaya Bali",
+//   ],
+//   alternates: { canonical: "/tradisi" },
+//   openGraph: {
+//     type: "website",
+//     locale: "id_ID",
+//     siteName: "Desa Karang Dalem Tua",
+//     title: "Tradisi & Budaya | Desa Karang Dalem Tua",
+//     description:
+//       "Tradisi, upacara adat, dan kearifan lokal masyarakat Desa Karang Dalem Tua, Bali.",
+//     url: "/tradisi",
+//     images: [
+//       {
+//         url: "/penjor.webp",
+//         width: 1200,
+//         height: 630,
+//         alt: "Tradisi Desa Karang Dalem Tua",
+//       },
+//     ],
+//   },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "Tradisi & Budaya | Desa Karang Dalem Tua",
+//     description: "Tradisi dan kearifan lokal Desa Karang Dalem Tua, Bali.",
+//     images: ["/penjor.webp"],
+//   },
+// };
 
 const sections = [
   { id: "penjor", image: "/penjor.webp", alt: "Penjor Bali", imageFirst: true },
@@ -142,10 +146,11 @@ const TradisiSection = ({
 
 const TradisiPage = async () => {
   const tradisi = await getTradisi();
+  const { t, locale } = await getDictionary();
 
   return (
     <>
-      <Header text="TRADISI" />
+      <Header text="TRADISI" lang={t.traditions.heading} />
       <main className="w-screen min-h-screen md:min-h-200 lg:min-h-screen">
         <ScrollToHash />
 
@@ -166,8 +171,8 @@ const TradisiPage = async () => {
               image={section.image}
               alt={section.alt}
               imageFirst={section.imageFirst}
-              title={item.title}
-              content={item.content}
+              title={localized(locale, item.title_id, item.title_en)}
+              content={localized(locale, item.content_id, item.content_en)}
             />
           );
         })}

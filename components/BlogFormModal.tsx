@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useBlog } from "@/hooks/blog";
-import { Blog } from "@/types/blog";
 import { FormErrors } from "@/types/validation";
+import { Blog } from "@/types/blog";
 
 type Props = {
   blog: Blog | null; // null = tambah baru, ada isi = edit
@@ -17,12 +17,22 @@ const input =
 export default function BlogFormModal({ blog, onClose, onSuccess }: Props) {
   const { createBlog, updateBlog } = useBlog();
 
-  const [title, setTitle] = useState(blog?.title ?? "");
-  const [subtitle, setSubtitle] = useState(blog?.subtitle ?? "");
-  const [content, setContent] = useState(blog?.content ?? "");
+  const [form, setForm] = useState({
+    title_id: blog?.title_id ?? "",
+    title_en: blog?.title_en ?? "",
+    subtitle_id: blog?.subtitle_id ?? "",
+    subtitle_en: blog?.subtitle_en ?? "",
+    content_id: blog?.content_id ?? "",
+    content_en: blog?.content_en ?? "",
+  });
   const [image, setImage] = useState<File | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
+
+  const set =
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm({ ...form, [key]: e.target.value });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,21 +40,12 @@ export default function BlogFormModal({ blog, onClose, onSuccess }: Props) {
     const ok = blog
       ? await updateBlog({
           id: blog.id,
-          title,
-          subtitle,
-          content,
+          ...form,
           image,
           setErrors,
           setIsLoading,
         })
-      : await createBlog({
-          title,
-          subtitle,
-          content,
-          image,
-          setErrors,
-          setIsLoading,
-        });
+      : await createBlog({ ...form, image, setErrors, setIsLoading });
 
     if (ok) {
       onSuccess?.(
@@ -63,42 +64,82 @@ export default function BlogFormModal({ blog, onClose, onSuccess }: Props) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
       <form
         onSubmit={onSubmit}
-        className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-xl bg-white p-6"
+        className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-xl bg-white p-6"
       >
         <h2 className="text-lg font-semibold">
           {blog ? "Edit blog" : "Tambah blog"}
         </h2>
 
-        <label className="block text-sm font-medium">
-          Judul
-          <input
-            className={input}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          {err("title")}
-        </label>
+        <fieldset className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <legend className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Bahasa Indonesia
+          </legend>
+          <label className="block text-sm font-medium">
+            Judul
+            <input
+              className={input}
+              value={form.title_id}
+              onChange={set("title_id")}
+            />
+            {err("title_id")}
+          </label>
+          <label className="block text-sm font-medium">
+            Subjudul
+            <input
+              className={input}
+              value={form.subtitle_id}
+              onChange={set("subtitle_id")}
+            />
+            {err("subtitle_id")}
+          </label>
+          <label className="block text-sm font-medium">
+            Isi
+            <textarea
+              className={input}
+              rows={6}
+              value={form.content_id}
+              onChange={set("content_id")}
+            />
+            {err("content_id")}
+          </label>
+        </fieldset>
 
-        <label className="block text-sm font-medium">
-          Subjudul
-          <input
-            className={input}
-            value={subtitle}
-            onChange={(e) => setSubtitle(e.target.value)}
-          />
-          {err("subtitle")}
-        </label>
-
-        <label className="block text-sm font-medium">
-          Isi
-          <textarea
-            className={input}
-            rows={6}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-          />
-          {err("content")}
-        </label>
+        <fieldset className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <legend className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            English{" "}
+            <span className="font-normal normal-case text-slate-400">
+              (optional)
+            </span>
+          </legend>
+          <label className="block text-sm font-medium">
+            Title
+            <input
+              className={input}
+              value={form.title_en}
+              onChange={set("title_en")}
+            />
+            {err("title_en")}
+          </label>
+          <label className="block text-sm font-medium">
+            Subtitle
+            <input
+              className={input}
+              value={form.subtitle_en}
+              onChange={set("subtitle_en")}
+            />
+            {err("subtitle_en")}
+          </label>
+          <label className="block text-sm font-medium">
+            Content
+            <textarea
+              className={input}
+              rows={6}
+              value={form.content_en}
+              onChange={set("content_en")}
+            />
+            {err("content_en")}
+          </label>
+        </fieldset>
 
         <div className="text-sm font-medium">
           Gambar{" "}
@@ -124,7 +165,7 @@ export default function BlogFormModal({ blog, onClose, onSuccess }: Props) {
           {err("image")}
         </div>
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex justify-end gap-2 pt-1">
           <button
             type="button"
             onClick={onClose}

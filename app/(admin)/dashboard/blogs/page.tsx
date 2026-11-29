@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ConfirmModal from "@/components/ConfirmModal";
+import SuccessModal from "@/components/SuccessModal";
 import Pagination from "@/components/Pagination";
 import BlogFormModal from "@/components/BlogFormModal";
 import { useBlog } from "@/hooks/blog";
 import { Blog } from "@/types/blog";
-import ConfirmModal from "@/components/ConfirmModal";
-import SuccessModal from "@/components/SuccessModal";
 
 const dateFormat = new Intl.DateTimeFormat("id-ID", {
   day: "2-digit",
@@ -20,11 +20,10 @@ export default function BlogDashboard() {
   const [keyword, setKeyword] = useState(""); // search yang sudah di-debounce
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Blog | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [toDelete, setToDelete] = useState<Blog | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const { blogs, error, isLoading, deleteBlog } = useBlog({
     page,
@@ -57,18 +56,7 @@ export default function BlogDashboard() {
     setDeleteError(null);
   };
 
-  const onDelete = async () => {
-    // if (!confirm(`Hapus blog "${blog.title}"?`)) return;
-
-    // setDeletingId(blog.id);
-    // try {
-    //   await deleteBlog(blog.id);
-    //   // Kalau yang dihapus data terakhir di halaman ini, mundur satu halaman
-    //   if (blogs && blogs.data.length === 1 && page > 1) setPage(page - 1);
-    // } finally {
-    //   setDeletingId(null);
-    // }
-
+  const confirmDelete = async () => {
     if (!toDelete) return;
 
     setIsDeleting(true);
@@ -78,7 +66,7 @@ export default function BlogDashboard() {
       // Kalau yang dihapus data terakhir di halaman ini, mundur satu halaman
       if (blogs && blogs.data.length === 1 && page > 1) setPage(page - 1);
       setToDelete(null);
-      setSuccessMessage("Blog Berhasil Dihapus!");
+      setSuccessMessage("Blog berhasil dihapus.");
     } catch {
       setDeleteError("Gagal menghapus data. Silakan coba lagi.");
     } finally {
@@ -166,20 +154,35 @@ export default function BlogDashboard() {
                   <tr key={blog.id} className="hover:bg-slate-50/60">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        {blog?.image ? (
+                        {blog.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${blog?.image}`}
-                            alt={`${blog.title} image`}
+                            src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${blog.image}`}
+                            alt=""
                             className="h-12 w-16 shrink-0 rounded-lg bg-slate-100 object-cover"
                           />
                         ) : (
-                          <div className="h-12 w-16 object-cover shrink-0 rounded-lg bg-slate-100" />
+                          <div className="h-12 w-16 shrink-0 rounded-lg bg-slate-100" />
                         )}
                         <div className="min-w-0">
-                          <p className="truncate font-medium">{blog.title}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="truncate font-medium">
+                              {blog.title_id}
+                            </p>
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                                blog.title_en && blog.content_en
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : "bg-slate-100 text-slate-500"
+                              }`}
+                            >
+                              {blog.title_en && blog.content_en
+                                ? "ID · EN"
+                                : "ID saja"}
+                            </span>
+                          </div>
                           <p className="truncate text-xs text-slate-500">
-                            {blog.subtitle}
+                            {blog.subtitle_id}
                           </p>
                         </div>
                       </div>
@@ -235,14 +238,14 @@ export default function BlogDashboard() {
         message={
           <>
             <span className="font-medium text-slate-700">
-              &ldquo;{toDelete?.title}&rdquo;
+              &ldquo;{toDelete?.title_id}&rdquo;
             </span>{" "}
             akan dihapus permanen dan tidak bisa dikembalikan.
           </>
         }
         loading={isDeleting}
         error={deleteError}
-        onConfirm={onDelete}
+        onConfirm={confirmDelete}
         onCancel={closeDelete}
       />
       <SuccessModal

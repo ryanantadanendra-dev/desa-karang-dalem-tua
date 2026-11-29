@@ -2,58 +2,60 @@ import Header from "@/components/Header";
 import Image from "next/image";
 import Image1 from "../../public/jalak-bali.webp";
 import type { Metadata } from "next";
+import { getDictionary } from "@/lib/i18n-server";
+import { createGenerateMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Tentang Kami",
-  description:
-    "Kenali Desa Karang Dalem Tua, Bali: sejarah, profil wilayah, visi dan misi, serta masyarakat yang menjaga alam, budaya, dan ekonomi kreatif desa.",
-  keywords: [
-    "profil Desa Karang Dalem Tua",
-    "sejarah desa",
-    "visi misi desa",
-    "pemerintah desa Bali",
-  ],
-  alternates: { canonical: "/tentang-kami" },
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: "Desa Karang Dalem Tua",
-    title: "Tentang Kami | Desa Karang Dalem Tua",
-    description: "Profil, sejarah, dan visi misi Desa Karang Dalem Tua, Bali.",
-    url: "/tentang-kami",
-    images: [
-      {
-        url: "/desa-1.webp",
-        width: 1200,
-        height: 630,
-        alt: "Tentang Desa Karang Dalem Tua",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tentang Kami | Desa Karang Dalem Tua",
-    description: "Profil, sejarah, dan visi misi Desa Karang Dalem Tua, Bali.",
-    images: ["/desa-1.webp"],
-  },
-};
+export const generateMetadata = createGenerateMetadata("tentang");
 
-const AboutPage = () => {
+// export const metadata: Metadata = {
+//   title: "Tentang Kami",
+//   description:
+//     "Kenali Desa Karang Dalem Tua, Bali: sejarah, profil wilayah, visi dan misi, serta masyarakat yang menjaga alam, budaya, dan ekonomi kreatif desa.",
+//   keywords: [
+//     "profil Desa Karang Dalem Tua",
+//     "sejarah desa",
+//     "visi misi desa",
+//     "pemerintah desa Bali",
+//   ],
+//   alternates: { canonical: "/tentang-kami" },
+//   openGraph: {
+//     type: "website",
+//     locale: "id_ID",
+//     siteName: "Desa Karang Dalem Tua",
+//     title: "Tentang Kami | Desa Karang Dalem Tua",
+//     description: "Profil, sejarah, dan visi misi Desa Karang Dalem Tua, Bali.",
+//     url: "/tentang-kami",
+//     images: [
+//       {
+//         url: "/desa-1.webp",
+//         width: 1200,
+//         height: 630,
+//         alt: "Tentang Desa Karang Dalem Tua",
+//       },
+//     ],
+//   },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "Tentang Kami | Desa Karang Dalem Tua",
+//     description: "Profil, sejarah, dan visi misi Desa Karang Dalem Tua, Bali.",
+//     images: ["/desa-1.webp"],
+//   },
+// };
+
+const AboutPage = async () => {
+  const { t } = await getDictionary();
+
   return (
     <>
-      <Header text="Tentang Kami" />
+      <Header text="Tentang Kami" lang={t.about.h1} />
       <main className="pb-12">
         <section className="w-screen lg:h-screen 2xl:h-180 min-h-100 bg-background grid grid-cols-2 gap-8 md:gap-8 md:justify-items-center 2xl:items-start md:items-center 2xl:py-12 py-12 md:py-0 2xl:px-32 md:px-12 px-5">
           <div className="col-span-2 md:col-span-1 gap-6 md:pt-0 ">
             <h2 className="text-heading2 font-extrabold">
-              MENGENAL DESA KARANG DALEM TUA
+              {t.about.sejarah.heading}
             </h2>
             <article className="text-body 2xl:pe-32 md:pe-12 pe-8 md:mt-4 lg:mt-8">
-              Desa Adat Karang Dalem Tua di Bongkasa Pertiwi, Badung, tetap
-              memelihara adat, budaya, dan spiritualitas Bali secara utuh.
-              Berlandaskan keseimbangan manusia, alam, dan Tuhan, desa asri ini
-              menawarkan pengalaman Bali yang tenang, autentik, serta kaya nilai
-              tradisi.
+              {t.about.sejarah.content}
             </article>
           </div>
           <div className="col-span-2 md:col-span-1">
@@ -94,39 +96,20 @@ const AboutPage = () => {
           </div>
           <div className="col-span-2 md:col-span-1 gap-6 2xl:pt-27 text-background">
             <h2 className="text-heading2 font-extrabold">
-              WARISAN AGUNG KERAJAAN MENGWI
+              {t.about.warisan.heading}
             </h2>
             <article className="text-body 2xl:pe-32 mt-8">
-              Berakar dari era Kerajaan Mengwi, Desa Adat Karang Dalem Tua
-              menjaga kelestarian struktur Kahyangan Tiga dan tata ruang sakral,
-              sekaligus mengembangkan pariwisata berbasis masyarakat yang
-              menyatukan tradisi, alam, dan budaya Bali sejak 2010.
+              {t.about.warisan.content}
             </article>
           </div>
         </section>
         <section className="w-screen 2xl:min-h-200 lg:min-h-screen min-h-120 bg-background grid grid-cols-1 text-center py-12 lg:px-32 md:px-12 px-5">
           <div className="col-span-1">
-            <h2 className="text-heading2">PROFIL DESA</h2>
-            <article className="text-body 2xl:px-80 lg:px-44 md:px-32 mt-8">
-              Desa Adat Karang Dalem Tua memiliki luas wilayah sekitar 83 hektar
-              dengan jumlah penduduk 359 jiwa yang terdiri dari 106 kepala
-              keluarga. Struktur kehidupan masyarakat masih sangat erat dengan
-              sistem adat dan kebersamaan sosial, di mana kegiatan desa
-              dilaksanakan secara gotong royong berdasarkan nilai tradisi Bali.
-              <br />
-              <br />
-              Sebagian besar masyarakat bekerja sebagai petani yang memanfaatkan
-              lahan pertanian dan tegalan, sementara sebagian lainnya bergerak
-              di sektor pariwisata, kerajinan, dan usaha berbasis masyarakat.
-              Kehidupan desa berjalan harmonis dengan alam dan adat istiadat
-              yang tetap terjaga.
-              <br />
-              <br />
-              Desa dapat diakses dengan mudah melalui jalur darat menggunakan
-              kendaraan pribadi maupun kendaraan pariwisata. Infrastruktur jalan
-              desa cukup baik untuk mendukung aktivitas masyarakat dan kunjungan
-              wisata.
-            </article>
+            <h2 className="text-heading2">{t.about.profil.heading}</h2>
+            <article
+              dangerouslySetInnerHTML={{ __html: t.about.profil.content }}
+              className="text-body 2xl:px-80 lg:px-44 md:px-32 mt-8"
+            ></article>
             <div className="grid grid-cols-3 md:gap-8 gap-2 mt-20">
               <figure className="relative lg:w-full 2xl:h-90 md:h-56 h-25 col-span-1">
                 <Image
@@ -154,15 +137,10 @@ const AboutPage = () => {
         <section className="w-screen lg:min-h-180 min-h-120 bg-primary text-background grid grid-cols-2 justify-items-center lg:items-start items-center py-12 lg:px-32 md:px-12 px-5">
           <div className="col-span-2 md:col-span-1 gap-6 lg:pt-8 ">
             <h2 className="text-heading2 font-extrabold">
-              JEJAK ABADI KARANG DALEM TUA
+              {t.about.jejak.heading}
             </h2>
             <article className="text-body lg:pe-12 mt-8">
-              Berdiri sejak masa Kerajaan Mengwi (1722–1740 M) dan dikukuhkan
-              secara resmi pada 2023, Karang Dalem Tua bermakna tanah perjuangan
-              keluar dari kesengsaraan. Dinamika sejarahnya berakar dari Pura
-              Ulun Tegal, temuan arkeologis Pura Batu Megong, hingga pemugaran
-              berkala yang memperkuat identitas spiritual dan budaya desa hingga
-              kini.
+              {t.about.jejak.content}
             </article>
           </div>
           <div className="col-span-2 md:col-span-1 flex md:gap-6 gap-5 pt-12 md:pt-0">

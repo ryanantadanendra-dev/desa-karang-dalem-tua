@@ -1,50 +1,53 @@
 import Header from "@/components/Header";
 import Image from "next/image";
-import Image1 from "../../public/jalak-bali.webp";
 import ScrollToHash from "@/components/ScrollToHash";
-import type { Metadata } from "next";
 import { Program } from "@/types/program";
 import { Paginated } from "@/types/pagination";
+import { getDictionary } from "@/lib/i18n-server";
+import { localized } from "@/lib/i18n";
+import { createGenerateMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Program Desa",
-  description:
-    "Program unggulan Desa Karang Dalem Tua: pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
-  keywords: [
-    "program desa Bali",
-    "pengkaderan Jalak Bali",
-    "budidaya lebah madu",
-    "biogas desa",
-    "kerajinan daur ulang",
-    "kerajinan perak",
-    "desa mandiri berkelanjutan",
-  ],
-  alternates: { canonical: "/program" },
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: "Desa Karang Dalem Tua",
-    title: "Program Desa | Desa Karang Dalem Tua",
-    description:
-      "Lima program unggulan desa untuk pelestarian alam, energi terbarukan, dan ekonomi kreatif masyarakat.",
-    url: "/program",
-    images: [
-      {
-        url: "/jalak_bali-1.webp",
-        width: 1200,
-        height: 630,
-        alt: "Program Desa Karang Dalem Tua",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Program Desa | Desa Karang Dalem Tua",
-    description:
-      "Jalak Bali, lebah madu, biogas, daur ulang, dan kerajinan perak.",
-    images: ["/jalak_bali-1.webp"],
-  },
-};
+export const generateMetadata = createGenerateMetadata("program");
+
+// export const metadata: Metadata = {
+//   title: "Program Desa",
+//   description:
+//     "Program unggulan Desa Karang Dalem Tua: pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
+//   keywords: [
+//     "program desa Bali",
+//     "pengkaderan Jalak Bali",
+//     "budidaya lebah madu",
+//     "biogas desa",
+//     "kerajinan daur ulang",
+//     "kerajinan perak",
+//     "desa mandiri berkelanjutan",
+//   ],
+//   alternates: { canonical: "/program" },
+//   openGraph: {
+//     type: "website",
+//     locale: "id_ID",
+//     siteName: "Desa Karang Dalem Tua",
+//     title: "Program Desa | Desa Karang Dalem Tua",
+//     description:
+//       "Lima program unggulan desa untuk pelestarian alam, energi terbarukan, dan ekonomi kreatif masyarakat.",
+//     url: "/program",
+//     images: [
+//       {
+//         url: "/jalak_bali-1.webp",
+//         width: 1200,
+//         height: 630,
+//         alt: "Program Desa Karang Dalem Tua",
+//       },
+//     ],
+//   },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "Program Desa | Desa Karang Dalem Tua",
+//     description:
+//       "Jalak Bali, lebah madu, biogas, daur ulang, dan kerajinan perak.",
+//     images: ["/jalak_bali-1.webp"],
+//   },
+// };
 
 const jalak = {
   left: [
@@ -91,12 +94,6 @@ const biogas = {
   right: [{ src: "/biogas-1.webp" }, { src: "/biogas-5.webp" }],
 };
 
-/* ------------------------------------------------------------------
- * DATA GAMBAR: jalak, daur, perak, lebah, biogas
- * Tetap di sini, persis seperti yang sudah ada di file Anda (tidak diubah).
- * Bentuknya: { left: { src: string }[], right: { src: string }[] }
- * ------------------------------------------------------------------ */
-
 type Img = { src: string };
 type ImageSet = { left: Img[]; right: Img[] };
 
@@ -135,7 +132,7 @@ async function getPrograms(): Promise<Program[]> {
 const Paragraphs = ({ text }: { text: string }) => (
   <>
     {text
-      .split(/\n\s*\n/)
+      ?.split(/\n\s*\n/)
       .filter((p) => p.trim() !== "")
       .map((p, i) => (
         <p key={i} className="whitespace-pre-line">
@@ -163,7 +160,7 @@ const ImageColumn = ({
           width={1000}
           height={1000}
           sizes="(max-width: 759px) calc((100vw - 52px) / 2), 260px"
-          className="w-full aspect-square md:w-65 md:h-65 rounded-md object-cover"
+          className="w-full md:w-65 md:h-65 rounded-md object-cover"
           style={{ aspectRatio: "auto" }}
         />
       ) : (
@@ -174,7 +171,8 @@ const ImageColumn = ({
           width={1000}
           height={1000}
           sizes="(max-width: 759px) calc((100vw - 52px) / 2), 260px"
-          className="w-full aspect-square md:w-65 md:h-65 rounded-md object-cover flex-1"
+          className="w-full md:w-65 md:h-65 rounded-md object-cover flex-1"
+          style={{ aspectRatio: "auto" }}
         />
       ),
     )}
@@ -242,18 +240,17 @@ const ProyekSection = ({
 );
 
 const ProyekPage = async () => {
+  const { t, locale } = await getDictionary();
   const programs = await getPrograms();
 
   return (
     <>
-      <Header text="PROYEK KAMI" />
+      <Header text={t.projects.pageTitle} lang={t.programs.heading} />
       <main className="w-screen min-h-screen">
         <ScrollToHash />
 
         {programs.length === 0 && (
-          <p className="py-24 text-center text-body">
-            Data proyek belum tersedia.
-          </p>
+          <p className="py-24 text-center text-body">{t.projects.empty}</p>
         )}
 
         {sections.map((section, i) => {
@@ -266,8 +263,8 @@ const ProyekPage = async () => {
               id={section.id}
               images={section.images}
               reverse={section.reverse}
-              title={item.title}
-              content={item.content}
+              title={localized(locale, item.title_id, item.title_en)}
+              content={localized(locale, item.content_id, item.content_en)}
             />
           );
         })}
@@ -275,4 +272,5 @@ const ProyekPage = async () => {
     </>
   );
 };
+
 export default ProyekPage;

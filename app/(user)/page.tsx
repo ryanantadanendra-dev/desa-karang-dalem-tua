@@ -5,6 +5,11 @@ import ScrollBtn from "@/components/ScrollBtn";
 import Divider from "@/components/Divider";
 import type { Metadata, Viewport } from "next";
 import LatestBlogs from "@/components/LatestBlogs";
+import { getDictionary } from "@/lib/i18n-server";
+import { CSSProperties } from "react";
+import { pageMetadata, siteMeta } from "@/lib/Seo";
+import { localePath } from "@/lib/i18n";
+import { createGenerateMetadata } from "@/lib/metadata";
 
 const siteUrl = "https://www.karangdalemtua.org";
 
@@ -14,119 +19,93 @@ export const viewport: Viewport = {
   themeColor: "#2f6b3a",
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+export const generateMetadata = createGenerateMetadata("home");
 
-  title: {
-    default:
-      "Desa Karang Dalem Tua, Bali | Wisata Desa & Program Berkelanjutan",
-    template: "%s | Desa Karang Dalem Tua",
-  },
+// export const metadata: Metadata = {
+//   metadataBase: new URL(siteUrl),
 
-  description:
-    "Website resmi Desa Karang Dalem Tua, Bali. Kenali program unggulan desa: pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
+//   title: {
+//     default:
+//       "Desa Karang Dalem Tua, Bali | Wisata Desa & Program Berkelanjutan",
+//     template: "%s | Desa Karang Dalem Tua",
+//   },
 
-  applicationName: "Desa Karang Dalem Tua",
+//   description:
+//     "Website resmi Desa Karang Dalem Tua, Bali. Kenali program unggulan desa: pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
 
-  keywords: [
-    "Desa Karang Dalem Tua",
-    "desa wisata Bali",
-    "pengkaderan Jalak Bali",
-    "konservasi Jalak Bali",
-    "budidaya lebah madu",
-    "madu Bali",
-    "biogas",
-    "kerajinan daur ulang",
-    "kerajinan perak Bali",
-    "ekowisata Bali",
-    "desa berkelanjutan",
-  ],
+//   applicationName: "Desa Karang Dalem Tua",
 
-  authors: [{ name: "Pemerintah Desa Karang Dalem Tua" }],
-  creator: "Desa Karang Dalem Tua",
-  publisher: "Desa Karang Dalem Tua",
+//   keywords: [
+//     "Desa Karang Dalem Tua",
+//     "desa wisata Bali",
+//     "pengkaderan Jalak Bali",
+//     "konservasi Jalak Bali",
+//     "budidaya lebah madu",
+//     "madu Bali",
+//     "biogas",
+//     "kerajinan daur ulang",
+//     "kerajinan perak Bali",
+//     "ekowisata Bali",
+//     "desa berkelanjutan",
+//   ],
 
-  alternates: {
-    canonical: "/",
-    languages: {
-      "id-ID": "/",
-      // "en-US": "/en",
-    },
-  },
+//   authors: [{ name: "Pemerintah Desa Karang Dalem Tua" }],
+//   creator: "Desa Karang Dalem Tua",
+//   publisher: "Desa Karang Dalem Tua",
 
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    url: siteUrl,
-    siteName: "Desa Karang Dalem Tua",
-    title: "Desa Karang Dalem Tua, Bali",
-    description:
-      "Jelajahi program desa: pengkaderan Jalak Bali, lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
-    images: [
-      {
-        url: "/desa-2.webp", // 1200x630, taruh di folder public
-        width: 1200,
-        height: 630,
-        alt: "Desa Karang Dalem Tua, Bali",
-      },
-    ],
-  },
+//   alternates: {
+//     canonical: "/",
+//     languages: {
+//       "id-ID": "/",
+//       // "en-US": "/en",
+//     },
+//   },
 
-  twitter: {
-    card: "summary_large_image",
-    title: "Desa Karang Dalem Tua, Bali",
-    description:
-      "Pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
-    images: ["/desa-2.webp"],
-  },
+//   openGraph: {
+//     type: "website",
+//     locale: "id_ID",
+//     url: siteUrl,
+//     siteName: "Desa Karang Dalem Tua",
+//     title: "Desa Karang Dalem Tua, Bali",
+//     description:
+//       "Jelajahi program desa: pengkaderan Jalak Bali, lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
+//     images: [
+//       {
+//         url: "/desa-2.webp", // 1200x630, taruh di folder public
+//         width: 1200,
+//         height: 630,
+//         alt: "Desa Karang Dalem Tua, Bali",
+//       },
+//     ],
+//   },
 
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "Desa Karang Dalem Tua, Bali",
+//     description:
+//       "Pengkaderan Jalak Bali, budidaya lebah madu, biogas, kerajinan daur ulang, dan kerajinan perak.",
+//     images: ["/desa-2.webp"],
+//   },
 
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
-  },
+//   robots: {
+//     index: true,
+//     follow: true,
+//     googleBot: {
+//       index: true,
+//       follow: true,
+//       "max-image-preview": "large",
+//       "max-snippet": -1,
+//     },
+//   },
 
-  category: "community",
-};
+//   icons: {
+//     icon: "/favicon.ico",
+//     shortcut: "/favicon-16x16.png",
+//     apple: "/apple-touch-icon.png",
+//   },
 
-const projects = [
-  {
-    title: "Penangkaran Jalak Bali",
-    image: "/jalak_bali-2.webp",
-    href: "/program#jalak-bali",
-  },
-  {
-    title: "Kerajinan Perak",
-    image: "/perak-1.webp",
-    href: "/program#perak",
-  },
-  {
-    title: "Biogas",
-    image: "/biogas-1.webp",
-    href: "/program#biogas",
-  },
-  {
-    title: "Budidaya Lebah Madu",
-    image: "/lebah-1.webp",
-    href: "/program#lebah-madu",
-  },
-  {
-    title: "Kerajinan Daur Ulang",
-    image: "/daur-1.webp",
-    href: "/program#daur-ulang",
-  },
-];
+//   category: "community",
+// };
 
 const views = [
   "/sawah-1.webp",
@@ -140,70 +119,131 @@ const views = [
   "/patung-2.webp",
 ];
 
-export default function Home() {
+const GAP = "var(--g)";
+const LEFT_WIDTH = `calc((100% - ${GAP}) * 0.581)`;
+const RIGHT_WIDTH = `calc((100% - ${GAP}) * 0.419)`;
+const LEFT_TOP_HEIGHT = `calc((100% - ${GAP}) * 0.677)`;
+const LEFT_BOTTOM_HEIGHT = `calc((100% - ${GAP}) * 0.323)`;
+const RIGHT_TOP_HEIGHT = `calc((100% - ${GAP}) * 0.495)`;
+const RIGHT_BOTTOM_HEIGHT = `calc((100% - ${GAP}) * 0.505)`;
+
+// captionSide = the OUTER bottom corner of the tile. The centre circle covers the inner corners,
+// so captions are never placed there.
+const PROJECT_TILES: {
+  style: CSSProperties;
+  fallback: string;
+  captionSide: "left" | "right";
+}[] = [
+  {
+    style: { left: 0, top: 0, width: LEFT_WIDTH, height: LEFT_TOP_HEIGHT },
+    fallback: "bg-background",
+    captionSide: "left",
+  },
+  {
+    style: { right: 0, top: 0, width: RIGHT_WIDTH, height: RIGHT_TOP_HEIGHT },
+    fallback: "bg-background",
+    captionSide: "right",
+  },
+  {
+    style: {
+      right: 0,
+      bottom: 0,
+      width: RIGHT_WIDTH,
+      height: RIGHT_BOTTOM_HEIGHT,
+    },
+    fallback: "bg-background",
+    captionSide: "right",
+  },
+  {
+    style: {
+      left: 0,
+      bottom: 0,
+      width: LEFT_WIDTH,
+      height: LEFT_BOTTOM_HEIGHT,
+    },
+    fallback: "bg-background",
+    captionSide: "left",
+  },
+];
+
+const CIRCLE_STYLE: CSSProperties = {
+  left: `calc(${LEFT_WIDTH} + ${GAP} / 2)`,
+  top: `calc(${RIGHT_TOP_HEIGHT} + ${GAP} / 2)`,
+};
+
+export default async function Home() {
+  const { t, locale } = await getDictionary();
+
+  const projects = [
+    {
+      title: `${t.programs.jalak}`,
+      image: "/jalak_bali-2.webp",
+      href: localePath(locale, "/program#jalak-bali"),
+    },
+    {
+      title: `${t.programs.perak}`,
+      image: "/perak-1.webp",
+      href: localePath(locale, "/program#perak"),
+    },
+    {
+      title: `${t.programs.biogas}`,
+      image: "/biogas-1.webp",
+      href: localePath(locale, "/program#biogas"),
+    },
+    {
+      title: `${t.programs.lebah}`,
+      image: "/lebah-1.webp",
+      href: localePath(locale, "/program#lebah-madu"),
+    },
+    {
+      title: `${t.programs.daur}`,
+      image: "/daur-1.webp",
+      href: localePath(locale, "/program#daur-ulang]"),
+    },
+  ];
+
   return (
     <main className="min-w-screen min-h-screen">
       <section
         id="hero"
-        className="bg-background lg:h-screen lg:px-32 md:px-12 px-5 py-20 grid place-items-center grid-cols-2 2xl:itemssta 2xl:items-start md:items-center gap-12 md:gap-5 xl:gap-20"
+        className="bg-background relative text-background lg:h-[80dvh] md:px-12 px-5 py-20 grid place-items-center grid-cols-3 2xl:itemssta 2xl:items-start md:items-center gap-12 md:gap-5 xl:gap-20"
+        style={{
+          backgroundImage: "url(/desa-2.webp)",
+          backgroundPosition: "center",
+        }}
       >
-        <div className="col-span-2 md:col-span-1 md:pe-2 lg:pe-0 2xl:pt-32">
-          <h1 className="text-heading1 font-extrabold text-primary text-center md:text-start">
-            DESA KARANG DALEM TUA
-          </h1>
-          <p className="text-body font-light text-center md:text-start">
-            Karang Dalem Tua – Harmoni Tradisi, Alam, dan Kehidupan
+        <div className="overlay bg-black/70 absolute inset-0 z-0"></div>
+        <div className="col-span-3 md:col-span-2 md:pe-2 lg:pe-0 2xl:pt-32 z-10">
+          <h1
+            dangerouslySetInnerHTML={{ __html: `${t.home.hero.desa}` }}
+            className="text-heading1 font-extrabold text-center md:text-start"
+          />
+          <p className="text-body font-light text-center md:text-start md:pe-24 lg:pe-12 2xl:pe-72">
+            {t.home.hero.subheading}
           </p>
           <ScrollBtn
             href="/#tentang"
-            className=" mt-8 mx-auto md:mx-0 bg-primary text-background w-28 h-12 md:w-44 md:h-16 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 flex items-center justify-center gap-1"
+            className=" mt-8 mx-auto md:mx-0 bg-accent text-primary w-28 h-12 md:w-44 md:h-16 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 flex items-center justify-center gap-1"
           >
-            <p className="text-body">Jelajahi</p>
+            <p className="text-body">{t.common.jelajahi}</p>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 640 640"
               className="md:w-4 w-3"
             >
               <path
-                fill="#FFFFFF"
+                fill="#2a3324"
                 d="M598.6 342.6C611.1 330.1 611.1 309.8 598.6 297.3L470.6 169.3C458.1 156.8 437.8 156.8 425.3 169.3C412.8 181.8 412.8 202.1 425.3 214.6L498.7 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L498.7 352L425.3 425.4C412.8 437.9 412.8 458.2 425.3 470.7C437.8 483.2 458.1 483.2 470.6 470.7L598.6 342.7z"
               />
             </svg>
           </ScrollBtn>
         </div>
-        <div className=" col-span-2 md:col-span-1 flex items-center lg:items-start xl:gap-8 lg:gap-5 md:gap-3 gap-5 2xl:pt-12">
-          <figure className="relative w-32 h-44 md:w-38 md:h-56 lg:w-48 lg:h-72 2xl:w-87.25 2xl:h-122.25">
-            <Image
-              src="/patung-3.webp"
-              alt="Jalak Bali"
-              sizes="(max-width: 759px) 128px, (max-width: 1024px) 152px, (max-width: 1279px) 192px, 349px"
-              width={2000}
-              height={1365}
-              className="object-cover object-center w-full h-full rounded-tl-[80px] rounded-tr-[80px] rounded-br-0 rounded-bl-0"
-            />
-          </figure>
-          <figure
-            className="relative w-32 h-44
-            md:w-46 md:h-100
-            lg:w-56 
-            2xl:w-87.25 2xl:h-186"
-          >
-            <Image
-              src="/ruang-2.webp"
-              alt="Patung"
-              sizes="(max-width: 759px) 128px, (max-width: 1024px) 184px, (max-width: 1279px) 224px, 349px"
-              width={1365}
-              height={2000}
-              className="object-cover object-center w-full h-full rounded-tl-[50px] md:rounded-tl-[80px] rounded-tr-0 rounded-br-[50px] md:rounded-br-[80px] rounded-bl-0"
-            />
-          </figure>
-        </div>
       </section>
       <section
         id="tentang"
-        className="text-background w-screen lg:min-h-screen 2xl:h-261.75 min-h-160 lg:px-20 2xl:px-32 md:px-12 px-12 py-12 md:py-0 bg-primary grid grid-cols-2 items-center gap-24 md:gap-5"
+        className="text-black w-screen md:min-h-100 lg:h-full min-h-160 lg:px-20 2xl:px-32 md:px-12 px-12 py-12 md:py-12 lg:py-12 lg:pb-12 bg-background grid grid-cols-2 items-center gap-24 md:gap-5"
       >
-        <div className="col-span-2 md:col-span-1 h-full flex items-center lg:pb-12 2xl:pb-0">
+        <div className="col-span-2 md:col-span-1 h-full flex items-center md:items-start lg:pb-12 2xl:pb-0">
           <figure className="relative 2xl:w-155.5 2xl:h-155.5 lg:w-100 lg:h-100 md:w-80 md:h-80 w-56 h-56">
             <Image
               src="/desa-2.webp"
@@ -225,25 +265,16 @@ export default function Home() {
             </figure>
           </figure>
         </div>
-        <div className="col-span-2 md:col-span-1 h-full flex flex-col justify-center">
-          <h2 className="text-background text-heading2 font-extrabold 2xl:mt-28">
-            Mengenal Desa Adat Karang Dalem Tua
+        <div className="col-span-2 md:col-span-1 h-full flex flex-col justify-center md:justify-start">
+          <h2 className="text-primary text-heading2 font-extrabold 2xl:mt-28">
+            {t.home.about.heading}
           </h2>
-          <article className="text-body mt-6">
-            Desa Adat Karang Dalem Tua terletak di wilayah Perbekelan Bongkasa
-            Pertiwi, Kecamatan Abiansemal, Kabupaten Badung, Bali. Desa ini
-            dikenal sebagai kawasan yang masih menjaga kelestarian adat, budaya,
-            dan spiritualitas Bali secara utuh. Kehidupan masyarakat bertumpu
-            pada keseimbangan antara manusia, alam, dan Tuhan, dengan lingkungan
-            yang masih asri, pertanian tradisional, serta nilai gotong royong
-            (ngayah) yang tetap hidup hingga kini. Karang Dalem Tua menghadirkan
-            pengalaman Bali yang autentik, tenang, dan sarat makna budaya.
-          </article>
+          <article className="text-body mt-6">{t.home.about.content}</article>
           <Link
-            href="/tentang-kami"
+            href={localePath(locale, "/tentang-kami")}
             className="lg:mt-20 mt-12  bg-accent text-primary w-28 h-12 md:w-44 md:h-16 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 flex items-center justify-center gap-1"
           >
-            <p className="text-body">Jelajahi</p>
+            <p className="text-body">{t.common.jelajahi}</p>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 640 640"
@@ -259,37 +290,103 @@ export default function Home() {
       </section>
       <section
         id="proyek"
-        className="w-screen lg:min-h-screen 2xl:min-h-261.75 min-h-160 px-0 md:px-0 py-20 bg-background"
+        className="w-screen lg:min-h-screen 2xl:min-h-261.75 min-h-160 px-0 md:px-0 py-20 text-background bg-background text-primary"
       >
         <div className="px-12 md:px-0">
-          <h2 className="text-primary text-heading2 text-center font-extrabold lg:mt-20 ">
-            APA YANG KAMI KERJAKAN
+          <h2 className="text-heading2 text-center font-extrabold lg:mt-2 ">
+            {t.home.program.heading}
           </h2>
-          <p className="text-body text-center">
-            Ragam Kegiatan yang Kami Jaga dan Kembangkan
-          </p>
+          <p className="text-body text-center">{t.home.program.subheading}</p>
         </div>
-        <div className="w-screen flex justify-center flex-wrap 2xl:gap-44 lg:gap-25 md:gap-12 gap-5 lg:mt-32 mt-12">
-          {projects.map((p, index) => (
-            <div key={p.title} className="">
-              <figure className="relative 2xl:w-87.25 2xl:h-99.5 md:w-64 w-32 h-44 md:h-80">
+
+        <div className="relative mx-auto lg:mt-20 mt-12 w-[88vw] max-w-sm md:max-w-3xl lg:max-w-6xl 2xl:max-w-[88rem] aspect-square md:aspect-[4/3] lg:aspect-[16/9] 2xl:aspect-[2/1] [--g:0.75rem] md:[--g:1.25rem] lg:[--g:1.75rem]">
+          {projects.slice(0, 4).map((p, index) => {
+            const tile = PROJECT_TILES[index];
+            return (
+              <figure
+                key={p.title}
+                style={tile.style}
+                className={`group absolute isolate z-0 overflow-hidden rounded-2xl md:rounded-3xl lg:rounded-[2rem] ${tile.fallback}`}
+              >
                 <Image
                   src={p.image}
                   alt={p.title}
-                  sizes="(max-width: 759px) 128px, (max-width: 1024px) 256px, 349px"
-                  width={2000}
-                  height={1365}
-                  className="object-cover w-full h-full rounded-tl-[80px] rounded-tr-[80px] rounded-br-0 rounded-bl-0"
+                  fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1536px) 560px, 780px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black/70 to-transparent" />
+
+                {/* Pembungkus: yang mengatur posisi & ukuran, bukan ScrollBtn */}
+                <div style={{ position: "absolute", inset: 0, zIndex: 20 }}>
+                  <ScrollBtn
+                    href={p.href}
+                    className="block h-full w-full cursor-pointer"
+                  >
+                    <span className="sr-only">{p.title}</span>
+                  </ScrollBtn>
+
+                  {/* Teks di luar ScrollBtn, tidak menangkap klik, jadi klik tembus ke ScrollBtn */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      [tile.captionSide]: 0,
+                      maxWidth: "58%",
+                      padding: "clamp(1rem, 2.2vw, 2rem)",
+                      textAlign: tile.captionSide,
+                      pointerEvents: "none",
+                    }}
+                    className="text-xs md:text-base lg:text-lg 2xl:text-xl font-semibold leading-snug text-white wrap-break-word"
+                  >
+                    {p.title}
+                  </span>
+                </div>
               </figure>
-              <ScrollBtn
-                href={p.href}
-                className="text-body text-center underline text-sky-500 mt-8 block"
-              >
-                {p.title}
-              </ScrollBtn>
-            </div>
-          ))}
+            );
+          })}
+          {projects[4] && (
+            <figure
+              style={CIRCLE_STYLE}
+              className="group absolute isolate z-10 h-[40%] lg:h-[48%] aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-[0.5rem] md:border-[0.9rem] lg:border-[1.1rem] border-background "
+            >
+              <Image
+                src={projects[4].image}
+                alt={projects[4].title}
+                fill
+                sizes="(max-width: 768px) 35vw, 360px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/20" />
+
+              <div style={{ position: "absolute", inset: 0, zIndex: 20 }}>
+                <ScrollBtn
+                  href={projects[4].href}
+                  className="block h-full w-full cursor-pointer"
+                >
+                  <span className="sr-only">{projects[4].title}</span>
+                </ScrollBtn>
+
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    padding: "14% 20% 0",
+                    textAlign: "center",
+                    pointerEvents: "none",
+                  }}
+                  className="text-[10px] md:text-sm lg:text-lg 2xl:text-xl font-semibold leading-snug text-white wrap-break-word  "
+                >
+                  {projects[4].title}
+                </span>
+              </div>
+            </figure>
+          )}
+          ]
         </div>
       </section>
       <section
@@ -308,13 +405,13 @@ export default function Home() {
           <div className="overlay absolute w-full h-full inset-0 top-0 left-0 bg-black opacity-50 z-0" />
           <div className="z-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <h2 className="text-background text-center text-heading2">
-              Penjor Galungan
+              {t.traditions.penjor.heading}
             </h2>
             <ScrollBtn
               href="/tradisi#penjor"
               className="lg:mt-3 mt-8 mx-auto bg-transparent border-2 border-background text-background w-28 h-12 md:w-44 md:h-16 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 flex items-center justify-center gap-1"
             >
-              <p className="text-body">Jelajahi</p>
+              <p className="text-body">{t.common.jelajahi}</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 640 640"
@@ -340,13 +437,13 @@ export default function Home() {
           <div className="overlay absolute inset-0 top-0 w-full h-full bg-black opacity-35 z-0" />
           <div className="z-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <h2 className="text-background text-center text-heading2">
-              Tata Ruang Pura
+              {t.traditions.ruang.heading}
             </h2>
             <ScrollBtn
               href="/tradisi#tata-ruang"
               className="lg:mt-3 mt-8 mx-auto bg-transparent border-2 border-background text-background w-28 h-12 md:w-44 md:h-16 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 flex items-center justify-center gap-1"
             >
-              <p className="text-body">Jelajahi</p>
+              <p className="text-body">{t.common.jelajahi}</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 640 640"
@@ -366,7 +463,7 @@ export default function Home() {
         className="bg-background w-screen lg:h-screen 2xl:h-261.75 min-h-160 px-12 gap-12 grid grid-cols-2 lg:px-12 justify-items-center items-center"
       >
         <h2 className="mt-12 text-heading2 text-center col-span-2">
-          SEKILAS PESONA ALAM KAMI
+          {t.home.alam.heading}
         </h2>
         <div className="col-span-2 md:col-span-1">
           <figure className="relative grid grid-cols-3 2xl:gap-3 lg:gap-1 gap-1">
@@ -384,19 +481,10 @@ export default function Home() {
           </figure>
         </div>
         <div className="col-span-2 md:col-span-1 2xl:pe-32 lg:pe-12">
-          <article className="text-body">
-            Karang Dalem Tua menawarkan suasana pedesaan Bali yang alami,
-            tenang, dan asri. Hamparan persawahan, aliran Sungai Ayung, serta
-            kehidupan tradisional desa menciptakan pengalaman wisata yang
-            autentik dan menenangkan.
-            <br />
-            <br />
-            Berbagai aktivitas dapat dilakukan seperti trekking alam, wisata
-            pertanian, eksplorasi budaya desa, serta menikmati panorama
-            pedesaan. Waktu terbaik untuk berkunjung adalah pada musim kemarau,
-            antara April hingga Oktober, ketika alam berada pada kondisi paling
-            indah.
-          </article>
+          <article
+            dangerouslySetInnerHTML={{ __html: `${t.home.alam.content}` }}
+            className="text-body"
+          ></article>
         </div>
       </section>
       <LatestBlogs />

@@ -1,21 +1,30 @@
 import useSWR, { useSWRConfig } from "swr";
 import axios from "@/lib/axios";
 import { Dispatch, SetStateAction } from "react";
+import { FormErrors } from "@/types/validation";
 import { Blog, BlogForm } from "@/types/blog";
 import { ListParams, Paginated } from "@/types/pagination";
-import { FormErrors } from "@/types/validation";
 
 type ActionProp<T> = T & {
   setErrors: Dispatch<SetStateAction<FormErrors>>;
   setIsLoading: Dispatch<SetStateAction<boolean>>;
 };
 
+// Paksa multipart supaya FormData (termasuk file) tidak diubah menjadi JSON oleh axios
+const multipart = { headers: { "Content-Type": "multipart/form-data" } };
+
 // Blog memakai upload gambar, jadi dikirim sebagai FormData
 const toFormData = (form: BlogForm) => {
   const data = new FormData();
-  data.append("title", form.title);
-  data.append("subtitle", form.subtitle);
-  data.append("content", form.content);
+  const fields = [
+    "title_id",
+    "title_en",
+    "subtitle_id",
+    "subtitle_en",
+    "content_id",
+    "content_en",
+  ] as const;
+  fields.forEach((key) => data.append(key, form[key]));
   if (form.image) data.append("image", form.image);
   return data;
 };
@@ -62,7 +71,7 @@ export const useBlog = ({
     setIsLoading(true);
 
     try {
-      await axios.post("/api/blogs", toFormData(form));
+      await axios.post("/api/blogs", toFormData(form), multipart);
       await refresh();
       return true;
     } catch (error: any) {
@@ -84,9 +93,8 @@ export const useBlog = ({
     setIsLoading(true);
 
     try {
-      const data = toFormData(form);
-
-      await axios.post(`/api/blogs/${id}`, data);
+      // POST biasa ke /api/blogs/{id}: sudah ditangani route POST di Laravel, tanpa _method
+      await axios.post(`/api/blogs/${id}`, toFormData(form), multipart);
       await refresh();
       return true;
     } catch (error: any) {

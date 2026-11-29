@@ -5,11 +5,13 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import BlogCard from "./BlogCard";
 import Pagination from "./Pagination";
+import { useLanguage } from "./LanguageProvider ";
 
 const BlogsList = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [keyword, setKeyword] = useState("");
+  const { t } = useLanguage();
 
   const { blogs, isLoading } = useBlog({
     page,
@@ -53,7 +55,7 @@ const BlogsList = () => {
       ) : null}
 
       {blogs && blogs.data.length == 0 ? (
-        <p className="text-center">Belum Ada Blog</p>
+        <p className="text-center">{t.blogs.empty}</p>
       ) : null}
     </div>
   );

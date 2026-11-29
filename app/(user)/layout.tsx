@@ -8,6 +8,13 @@ import {
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider ";
+import { getLocale } from "@/lib/i18n-server";
+import { rootMetadata } from "@/lib/Seo";
+
+export async function generateMetadata() {
+  return rootMetadata(await getLocale());
+}
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
@@ -19,21 +26,20 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Desa Karang Dalem Tua",
-  description: "Desa Karang Dalem Tua",
-};
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale = await getLocale();
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} overflow-x-hidden h-full antialiased scroll-smooth`}
     >
       <body className="">
-        <Navbar />
-        {children}
-        <Footer />
+        <LanguageProvider initialLocale={locale}>
+          <Navbar />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

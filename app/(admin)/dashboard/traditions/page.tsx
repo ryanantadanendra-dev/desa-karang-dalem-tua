@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ConfirmModal from "@/components/ConfirmModal";
 import Pagination from "@/components/Pagination";
 import SuccessModal from "@/components/SuccessModal";
 import TradisiFormModal from "@/components/TraditionFormModal";
@@ -20,6 +19,9 @@ export default function TradisiDashboard() {
   const [keyword, setKeyword] = useState(""); // search yang sudah di-debounce
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<tradition | null>(null);
+  const [toDelete, setToDelete] = useState<tradition | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { tradisi, error, isLoading } = useTradisi({
@@ -37,9 +39,20 @@ export default function TradisiDashboard() {
     return () => clearTimeout(t);
   }, [search]);
 
+  const openCreate = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
   const openEdit = (item: tradition) => {
     setEditing(item);
     setShowForm(true);
+  };
+
+  const closeDelete = () => {
+    if (isDeleting) return;
+    setToDelete(null);
+    setDeleteError(null);
   };
 
   return (
@@ -54,6 +67,12 @@ export default function TradisiDashboard() {
               {tradisi ? `${tradisi.total} data` : "Kelola data tradisi Anda."}
             </p>
           </div>
+          <button
+            onClick={openCreate}
+            className="rounded-lg bg-[#4C5BD4] px-4 py-2 text-sm font-medium text-white hover:bg-[#3F4DBF]"
+          >
+            Tambah tradisi
+          </button>
         </header>
 
         <section className="rounded-xl bg-white ring-1 ring-slate-200/70">
@@ -114,9 +133,22 @@ export default function TradisiDashboard() {
                 {tradisi?.data.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/60">
                     <td className="max-w-md px-5 py-3">
-                      <p className="font-medium">{item.title}</p>
+                      <p className="flex flex-wrap items-center gap-2 font-medium">
+                        {item.title_id}
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                            item.title_en && item.content_en
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-slate-100 text-slate-500"
+                          }`}
+                        >
+                          {item.title_en && item.content_en
+                            ? "ID · EN"
+                            : "ID saja"}
+                        </span>
+                      </p>
                       <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">
-                        {item.content}
+                        {item.content_id}
                       </p>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-slate-500">
@@ -128,6 +160,12 @@ export default function TradisiDashboard() {
                         className="rounded-lg px-3 py-1.5 text-[#4C5BD4] hover:bg-slate-100"
                       >
                         Edit
+                      </button>
+                      <button
+                        onClick={() => setToDelete(item)}
+                        className="rounded-lg px-3 py-1.5 text-rose-600 hover:bg-rose-50"
+                      >
+                        Hapus
                       </button>
                     </td>
                   </tr>

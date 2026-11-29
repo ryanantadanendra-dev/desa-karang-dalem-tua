@@ -19,25 +19,33 @@ export default function ProgramFormModal({
   onClose,
   onSuccess,
 }: Props) {
-  const { updateProgram } = usePrograms();
+  const { createProgram, updateProgram } = usePrograms();
 
-  const [title, setTitle] = useState(program?.title ?? "");
-  const [content, setContent] = useState(program?.content ?? "");
+  const [form, setForm] = useState({
+    title_id: program?.title_id ?? "",
+    title_en: program?.title_en ?? "",
+    content_id: program?.content_id ?? "",
+    content_en: program?.content_en ?? "",
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
+
+  const set =
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm({ ...form, [key]: e.target.value });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const ok =
-      program &&
-      (await updateProgram({
-        id: program.id,
-        title,
-        content,
-        setErrors,
-        setIsLoading,
-      }));
+    const ok = program
+      ? await updateProgram({
+          id: program.id,
+          ...form,
+          setErrors,
+          setIsLoading,
+        })
+      : await createProgram({ ...form, setErrors, setIsLoading });
 
     if (ok) {
       onSuccess?.(
@@ -58,34 +66,66 @@ export default function ProgramFormModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
       <form
         onSubmit={onSubmit}
-        className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-xl bg-white p-6"
+        className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-xl bg-white p-6"
       >
         <h2 className="text-lg font-semibold">
           {program ? "Edit program" : "Tambah program"}
         </h2>
 
-        <label className="block text-sm font-medium">
-          Judul
-          <input
-            className={input}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          {err("title")}
-        </label>
+        <fieldset className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <legend className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Bahasa Indonesia
+          </legend>
+          <label className="block text-sm font-medium">
+            Judul
+            <input
+              className={input}
+              value={form.title_id}
+              onChange={set("title_id")}
+            />
+            {err("title_id")}
+          </label>
+          <label className="block text-sm font-medium">
+            Deskripsi
+            <textarea
+              className={input}
+              rows={5}
+              value={form.content_id}
+              onChange={set("content_id")}
+            />
+            {err("content_id")}
+          </label>
+        </fieldset>
 
-        <label className="block text-sm font-medium">
-          Deskripsi
-          <textarea
-            className={input}
-            rows={8}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-          />
-          {err("content")}
-        </label>
+        <fieldset className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <legend className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            English{" "}
+            <span className="font-normal normal-case text-slate-400">
+              (optional)
+            </span>
+          </legend>
+          <label className="block text-sm font-medium">
+            Title
+            <input
+              className={input}
+              value={form.title_en}
+              onChange={set("title_en")}
+            />
+            {err("title_en")}
+          </label>
+          <label className="block text-sm font-medium">
+            content
+            <textarea
+              className={input}
+              rows={5}
+              value={form.content_en}
+              onChange={set("content_en")}
+            />
+            {err("content_en")}
+          </label>
+        </fieldset>
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex justify-end gap-2 pt-1">
           <button
             type="button"
             onClick={onClose}

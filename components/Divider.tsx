@@ -2,12 +2,14 @@
 
 import { useSocial } from "@/hooks/social";
 import Link from "next/link";
+import { useLanguage } from "./LanguageProvider ";
 
 const Divider = () => {
   const { socials } = useSocial();
   const instagram = socials?.data.find((s) => s.platform == "Instagram");
   const whatsapp = socials?.data.find((s) => s.platform == "Whatsapp");
   const email = socials?.data.find((s) => s.platform == "Email");
+  const { t } = useLanguage();
 
   return (
     <figure
@@ -17,14 +19,10 @@ const Divider = () => {
       <div className="absolute inset-0 bg-black/40 z-0" />
       <div className="absolute w-full px-4 lg:px-32 text-background z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <h2 className="text-center font-extrabold text-heading2">
-          Ingin Tau Lebih Lanjut?
+          {t.home.cta.heading}
         </h2>
         <article className="text-center text-body md:mt-4 mt-2">
-          Desa Adat Karang Dalem Tua membuka diri bagi siapa pun yang ingin
-          merasakan kehidupan desa Bali yang autentik, harmonis, dan sarat nilai
-          budaya. Dengan perpaduan tradisi, alam, dan masyarakat yang ramah,
-          desa ini menghadirkan pengalaman yang bukan sekadar wisata, tetapi
-          perjalanan memahami kehidupan Bali yang sesungguhnya.
+          {t.home.cta.content}
         </article>
         <div className="flex lg:gap-10 gap-5 flex-wrap justify-center md:mt-8 mt-6">
           <Link

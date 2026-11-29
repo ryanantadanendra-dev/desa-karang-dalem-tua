@@ -1,12 +1,16 @@
 export type tradition = {
   id: number;
-  title: string;
-  content: string;
+  title_id: string;
+  title_en: string;
+  content_id: string;
+  content_en: string;
   created_at: string;
   updated_at: string;
 };
 
 export type TradisiForm = {
-  title: string;
-  content: string;
+  title_id: string;
+  title_en: string;
+  content_id: string;
+  content_en: string;
 };

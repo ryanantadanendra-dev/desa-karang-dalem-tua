@@ -1,28 +1,29 @@
 "use client";
 
-import { useBlogDetail } from "@/hooks/blog";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { useLanguage } from "./LanguageProvider ";
+import { useBlogDetail } from "@/hooks/blog";
+import { Locale, localePath, localized } from "@/lib/i18n";
 
-type DetailsProp = {
-  slug: string;
-};
-
-const dateFormat = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const formatDate = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(locale === "en" ? "en-US" : "id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(iso));
 
 function Shell({ children }: { children: React.ReactNode }) {
+  const { t, locale } = useLanguage();
+
   return (
     <main className="min-h-screen bg-[#EEF1F6] px-4 py-8 text-[#1B2433] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <Link
-          href="/blog"
+          href={localePath(locale, "/blog")}
           className="inline-flex items-center gap-1 text-sm font-medium text-[#4C5BD4] hover:underline"
         >
-          <span aria-hidden>←</span> Kembali ke blog
+          <span aria-hidden>←</span> {t.common.backToBlog}
         </Link>
         {children}
       </div>
@@ -32,6 +33,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 export default function BlogDetail({ slug }: { slug: string }) {
   const { blog, error, isLoading } = useBlogDetail(slug);
+  const { locale, t } = useLanguage();
 
   if (isLoading) {
     return (
@@ -53,29 +55,29 @@ export default function BlogDetail({ slug }: { slug: string }) {
     return (
       <Shell>
         <div className="mt-10 rounded-2xl bg-white p-8 text-center ring-1 ring-slate-200/70">
-          <h1 className="text-xl font-semibold">Blog tidak ditemukan</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Artikel yang Anda cari mungkin sudah dihapus atau alamatnya salah.
-          </p>
+          <h1 className="text-xl font-semibold">{t.blog.notFoundTitle}</h1>
+          <p className="mt-2 text-sm text-slate-500">{t.blog.notFoundDesc}</p>
         </div>
       </Shell>
     );
   }
 
+  const title = localized(locale, blog.title_id, blog.title_en);
+  const subtitle = localized(locale, blog.subtitle_id, blog.subtitle_en);
+  const content = localized(locale, blog.content_id, blog.content_en);
+
   return (
     <Shell>
       <article className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200/70">
-        {blog?.image && (
+        {blog.image && (
           <div className="relative aspect-video w-full bg-slate-100">
             <Image
               src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${blog.image}`}
-              alt={blog.title}
+              alt={title}
               fill
-              sizes="(min-width: 1024px) 1200px, 100vw"
-              quality={100}
+              sizes="(min-width: 768px) 768px, 100vw"
               className="object-cover"
               priority
-              unoptimized
             />
           </div>
         )}
@@ -85,21 +87,26 @@ export default function BlogDetail({ slug }: { slug: string }) {
             dateTime={blog.created_at}
             className="text-sm font-medium text-[#4C5BD4]"
           >
-            {dateFormat.format(new Date(blog.created_at))}
+            {formatDate(blog.created_at, locale)}
           </time>
 
           <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            {blog.title}
+            {title}
           </h1>
-          <p className="mt-3 text-base text-slate-500 sm:text-lg">
-            {blog.subtitle}
-          </p>
+          <p className="mt-3 text-base text-slate-500 sm:text-lg">{subtitle}</p>
 
           <hr className="my-6 border-slate-100" />
 
-          {/* whitespace-pre-line mempertahankan baris baru dari isi blog */}
-          <div className="whitespace-pre-line text-base leading-relaxed text-slate-700 sm:text-[17px] sm:leading-8">
-            {blog.content}
+          {/* Satu atau lebih baris kosong = pindah paragraf. Enter tunggal = baris baru di dalam paragraf. */}
+          <div className="space-y-5 text-base leading-relaxed text-slate-700 sm:text-[17px] sm:leading-8">
+            {content
+              .split(/\n\s*\n/)
+              .filter((para) => para.trim() !== "")
+              .map((para, i) => (
+                <p key={i} className="whitespace-pre-line">
+                  {para.trim()}
+                </p>
+              ))}
           </div>
         </div>
       </article>

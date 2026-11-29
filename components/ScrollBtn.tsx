@@ -51,7 +51,7 @@ export default function ScrollBtn({
     >
       {children}
       <span
-        className="absolute inset-0 scale-0 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 bg-background/20 transition-transform duration-200 ease-out group-hover:scale-[1]"
+        className={` ${className} absolute inset-0 scale-0 rounded-tl-[28px] rounded-tr-0 rounded-br-[28px] rounded-bl-0 bg-background/20`}
         style={{ transformOrigin: "center" }}
       />
     </a>

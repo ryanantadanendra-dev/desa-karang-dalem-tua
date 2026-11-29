@@ -1,6 +1,7 @@
 "use client";
 
 import { useSocial } from "@/hooks/social";
+import { useLanguage } from "./LanguageProvider ";
 
 const navLinks = [
   { label: "Tentang", href: "/tentang-kami" },
@@ -14,6 +15,7 @@ export default function Footer() {
   const instagram = socials?.data.find((s) => s.platform == "Instagram");
   const whatsapp = socials?.data.find((s) => s.platform == "Whatsapp");
   const email = socials?.data.find((s) => s.platform == "Email");
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-primary text-background">
@@ -22,7 +24,7 @@ export default function Footer() {
           {/* Kontak */}
           <div>
             <h3 className="font-cormorant text-2xl font-semibold sm:text-3xl">
-              HUBUNGI DESA
+              {t.common.hubungi}
             </h3>
             <ul className="mt-6 space-y-4 text-sm text-background/90">
               <li className="flex items-center gap-3">
@@ -103,7 +105,7 @@ export default function Footer() {
           {/* Navigasi */}
           <div>
             <h3 className="font-cormorant text-2xl font-semibold sm:text-3xl">
-              NAVIGASI
+              {t.common.navigasi}
             </h3>
             <ul className="mt-6 space-y-3 text-sm text-background/90">
               {navLinks.map((link) => (
@@ -122,7 +124,7 @@ export default function Footer() {
           {/* Lokasi */}
           <div>
             <h3 className="font-cormorant text-2xl font-semibold sm:text-3xl">
-              LOKASI
+              {t.common.lokasi}
             </h3>
             <div className="mt-6 overflow-hidden rounded-lg">
               {" "}
