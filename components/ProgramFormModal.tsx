@@ -19,7 +19,7 @@ export default function ProgramFormModal({
   onClose,
   onSuccess,
 }: Props) {
-  const { createProgram, updateProgram } = usePrograms();
+  const { updateProgram } = usePrograms();
 
   const [form, setForm] = useState({
     title_id: program?.title_id ?? "",
@@ -38,14 +38,14 @@ export default function ProgramFormModal({
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const ok = program
-      ? await updateProgram({
-          id: program.id,
-          ...form,
-          setErrors,
-          setIsLoading,
-        })
-      : await createProgram({ ...form, setErrors, setIsLoading });
+    const ok =
+      program &&
+      (await updateProgram({
+        id: program.id,
+        ...form,
+        setErrors,
+        setIsLoading,
+      }));
 
     if (ok) {
       onSuccess?.(

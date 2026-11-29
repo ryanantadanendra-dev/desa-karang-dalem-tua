@@ -1,12 +1,13 @@
-// middleware.ts (di root project, sejajar dengan folder app/).
-// Next.js 16: ganti nama file menjadi proxy.ts dan nama fungsi menjadi "proxy".
+// proxy.ts (di root project, sejajar dengan folder app/; di dalam src/ jika project memakai src/).
+// Next.js 16 mengganti nama "middleware" menjadi "proxy". Untuk Next.js 15 ke bawah,
+// pakai nama file middleware.ts dan nama fungsi "middleware".
 //
 // Aturan URL:
 //   /tradisi     -> Bahasa Indonesia (tanpa awalan)
 //   /en/tradisi  -> Bahasa Inggris (halaman yang sama, diberi header x-locale: en)
 import { NextResponse, type NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
 

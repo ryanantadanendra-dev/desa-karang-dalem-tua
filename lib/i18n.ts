@@ -114,6 +114,9 @@ const id = {
     heading: "SEMUA ARTIKEL KAMI",
   },
   blog: {
+    notFoundTitle: "Blog tidak ditemukan",
+    notFoundDesc:
+      "Artikel yang Anda cari mungkin sudah dihapus atau alamatnya salah.",
     noImage: "Tidak Ada Gambar",
   },
 };
@@ -224,6 +227,9 @@ const en: Dictionary = {
     heading: "ALL OF OUR BLOGS",
   },
   blog: {
+    notFoundTitle: "Blog not found",
+    notFoundDesc:
+      "The article you are looking for may have been removed or the address is wrong.",
     noImage: "No Image Yet",
   },
 };
