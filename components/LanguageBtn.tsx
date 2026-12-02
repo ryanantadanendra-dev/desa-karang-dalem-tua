@@ -97,10 +97,7 @@ export default function LanguageBtn({
   };
 
   return (
-    <div
-      ref={rootRef}
-      className={`relative inline-block text-left ${className}`}
-    >
+    <div ref={rootRef} className={`inline-block text-left ${className}`}>
       <button
         ref={buttonRef}
         type="button"
@@ -151,7 +148,7 @@ export default function LanguageBtn({
           role="menu"
           aria-label="Language"
           onKeyDown={onMenuKeyDown}
-          className={`absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-xl bg-white p-1 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none ${
+          className={`absolute left-0 md:right-0 z-50 mt-2 w-44 origin-top-right rounded-xl bg-white p-1 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none ${
             visible
               ? "translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-1 scale-95 opacity-0"
